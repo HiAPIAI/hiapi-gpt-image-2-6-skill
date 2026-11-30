@@ -48,7 +48,7 @@ The estimate therefore works differently:
   (three keys) rather than `LOW, 1K` (two keys).
 - GIF rows list all three resolutions in one rule, so the GIF price does not
   change with `--resolution`.
-- `image-to-image` adds `$0.012` per reference image before the promotion.
+- `image-to-image` adds `$0.0066` per reference image before the promotion.
 - A live promotion multiplies the total; conflicting promotions are refused by the
   backend, and the estimate then uses list price.
 
