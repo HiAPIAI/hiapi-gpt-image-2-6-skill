@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Default `HIAPI_BASE_URL` and `HIAPI_SITE_URL` point at `https://api.hiapi.sh`.
+  `https://api.hiapi.ai` keeps working during the transition; set either variable
+  to override.
+
 ## 1.0.3 — 2026-12-01
 
 - Follows the 2026-12-01 GPT Image 2.6 schema and prices.
@@ -23,10 +29,6 @@
   exactly as they did.
 - Reference-image addon is `$0.0066` per image; the starting price is `$0.019`
   (`1:1`, 1K, low).
-- Default `HIAPI_BASE_URL` and `HIAPI_SITE_URL` point at `https://api.hiapi.sh`.
-  `https://api.hiapi.ai` keeps working during the transition; set either variable
-  to override.
-
 ## 1.0.2 — 2026-11-19
 
 - `--check-contract` and the live contract check pass again. The public schema
