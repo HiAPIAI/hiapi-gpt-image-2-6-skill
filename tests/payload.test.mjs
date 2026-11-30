@@ -23,9 +23,9 @@ import {
   resolveModel,
 } from "../scripts/lib/payload.mjs";
 
-const fixtures = JSON.parse(readFileSync(new URL("./fixtures/schemas-2026-11-06.json", import.meta.url), "utf8"));
+const fixtures = JSON.parse(readFileSync(new URL("./fixtures/schemas-2026-11-30.json", import.meta.url), "utf8"));
 const schemas = fixtures.schemas;
-const pricingFixture = JSON.parse(readFileSync(new URL("./fixtures/pricing-2026-11-06.json", import.meta.url), "utf8"));
+const pricingFixture = JSON.parse(readFileSync(new URL("./fixtures/pricing-2026-11-30.json", import.meta.url), "utf8"));
 
 /** Validates a built payload against the captured public schema. */
 function validateAgainstSchema(payload) {
@@ -85,7 +85,7 @@ function validateAgainstSchema(payload) {
 }
 
 test("version and schema snapshot agree that fixtures are current", () => {
-  assert.equal(SKILL_VERSION, "1.0.2");
+  assert.equal(SKILL_VERSION, "1.0.3");
   assert.equal(Object.keys(schemas).length, 4);
   assert.equal(pricingFixture.rows.length, 4);
   assert.match(fixtures._capturedAt, /^\d{4}-\d{2}-\d{2}$/);
@@ -96,12 +96,34 @@ test("default payload is text-to-image with explicit quality, resolution and for
   assert.equal(built.payload.model, "gpt-image-2.6-flare/text-to-image");
   assert.deepEqual(built.payload.input, {
     prompt: "a quiet alpine lake at dawn",
-    aspect_ratio: "auto",
     quality: "high",
     resolution: "1K",
     output_format: "png",
   });
+  assert.ok(!("aspect_ratio" in built.payload.input), "omitted ratio must not be sent");
   validateAgainstSchema(built.payload);
+});
+
+test("aspect_ratio is sent only when the user asks for one", () => {
+  const omitted = buildPayload({ prompt: "p" });
+  assert.ok(!("aspect_ratio" in omitted.payload.input));
+  assert.deepEqual(omitted.warnings, [], "omitting is not a problem, so no warning");
+
+  const explicit = buildPayload({ prompt: "p", aspectRatio: "16:9" });
+  assert.equal(explicit.payload.input.aspect_ratio, "16:9");
+  validateAgainstSchema(explicit.payload);
+
+  // `auto` was removed from the schema on 2026-12-01: it is omitted, not sent,
+  // and the user is told the service now uses (and bills) 1:1.
+  const auto = buildPayload({ prompt: "p", aspectRatio: "auto" });
+  assert.ok(!("aspect_ratio" in auto.payload.input));
+  assert.equal(auto.warnings.length, 1);
+  assert.match(auto.warnings[0], /--aspect-ratio auto is no longer accepted/);
+  assert.match(auto.warnings[0], /1:1/);
+  validateAgainstSchema(auto.payload);
+
+  assert.equal(buildPayload({ prompt: "p", aspectRatio: "AUTO" }).warnings.length, 1, "case-insensitive");
+  assert.throws(() => buildPayload({ prompt: "p", aspectRatio: "2.5:1" }), /Unsupported aspect ratio/);
 });
 
 test("reference images switch to image-to-image and keep every explicit default", () => {

@@ -9,7 +9,6 @@ import {
   ASPECT_RATIOS,
   BACKGROUNDS,
   COMPLEXITIES,
-  DEFAULT_ASPECT_RATIO,
   DEFAULT_FRAME_COUNT,
   DEFAULT_FRAME_SIZE,
   DEFAULT_OUTPUT_FORMAT,
@@ -177,13 +176,18 @@ export function normalizeResolution(value) {
   return v;
 }
 
+/**
+ * Returns the ratio name, or null when nothing was asked for. `auto` was
+ * rejected by the 2026-12-01 schema (the field now defaults to 1:1), so an
+ * explicit auto is reported by buildPayload and omitted instead of sent.
+ */
 export function normalizeAspectRatio(value) {
   if (value == null || value === "") return null;
   const v = String(value).trim().toLowerCase();
   if (!ASPECT_RATIOS.includes(v)) {
     throw new SkillError(`Unsupported aspect ratio "${value}". Use one of: ${ASPECT_RATIOS.join(", ")}.`, {
       code: "INVALID_REQUEST",
-      next: "Example: --aspect-ratio 16:9. Omitted uses auto.",
+      next: "Example: --aspect-ratio 16:9. Omitted means the service default, 1:1.",
     });
   }
   return v;
@@ -500,12 +504,21 @@ export function buildPayload(options = {}) {
   const input = { prompt };
   if (hasImages) input.image_urls = imageSources;
 
-  let aspectRatio = normalizeAspectRatio(options.aspectRatio ?? options.aspect_ratio);
+  const rawAspectRatio = options.aspectRatio ?? options.aspect_ratio;
+  const aspectRatioWasAuto =
+    rawAspectRatio != null && String(rawAspectRatio).trim().toLowerCase() === "auto";
+  if (aspectRatioWasAuto && format !== "gif") {
+    warnings.push(
+      "--aspect-ratio auto is no longer accepted: aspect_ratio is omitted and the service bills and shapes 1:1 (square). Pass an explicit ratio such as --aspect-ratio 16:9 to choose a different shape.",
+    );
+  }
+  let aspectRatio = aspectRatioWasAuto ? null : normalizeAspectRatio(rawAspectRatio);
   let frameSize = null;
   if (format === "gif") {
-    // GIF carries its shape in frame_size; aspect_ratio must stay unset or auto.
+    // GIF carries its shape in frame_size; aspect_ratio is always omitted
+    // (output_format=gif forbids it since 2026-12-01).
     const explicitFrameSize = normalizeFrameSize(options.frameSize);
-    if (aspectRatio && aspectRatio !== "auto") {
+    if (aspectRatio) {
       const converted = aspectRatioToFrameSize(aspectRatio);
       if (explicitFrameSize !== "auto") {
         throw new SkillError(
@@ -546,8 +559,11 @@ export function buildPayload(options = {}) {
         warnings.push(`${edge}px frames support at most ${GIF_768_MAX_FRAMES} frames.`);
       }
     }
-  } else {
-    input.aspect_ratio = aspectRatio || DEFAULT_ASPECT_RATIO;
+  } else if (aspectRatio) {
+    // Omitted means the service default (1:1, square) and is billed that way;
+    // sending the default explicitly is not needed and older servers rejected
+    // it as `auto`, so it is left out of the payload entirely.
+    input.aspect_ratio = aspectRatio;
   }
 
   input.quality = quality;

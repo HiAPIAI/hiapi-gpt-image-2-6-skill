@@ -1,0 +1,6828 @@
+{
+ "_capturedAt": "2026-11-30",
+ "_source": "https://apidev.hiapi.ai/api/pricing",
+ "rows": [
+  {
+   "model_id": 412,
+   "model_name": "gpt-image-2.6-flare/text-to-image",
+   "description": "{\"zh\": \"GPT Image 2.6 Flare 是 OpenAI 新一代图像模型中出图更快的一款，适合快速迭代，支持 1K/2K/4K 分辨率、15 种画幅比例与五档质量。\", \"en\": \"GPT Image 2.6 Flare is the faster model in OpenAI's new image generation, suited to rapid iteration, with 1K/2K/4K resolution, 15 aspect ratios and five quality tiers.\"}",
+   "vendor_id": 1,
+   "quota_type": 0,
+   "model_ratio": 37.5,
+   "model_price": 0,
+   "owner_by": "",
+   "completion_ratio": 2,
+   "enable_groups": [
+    "agent",
+    "default",
+    "free-tools"
+   ],
+   "supported_endpoint_types": [
+    "task"
+   ],
+   "base_usd_value": 0.023,
+   "base_display_unit": {
+    "en": "per output image",
+    "zh": "每张输出图片"
+   },
+   "policies": [
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.019,
+     "usd_value": 0.019
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.039,
+     "usd_value": 0.039
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.06,
+     "usd_value": 0.06
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.032,
+     "usd_value": 0.032
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.068,
+     "usd_value": 0.068
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.11,
+     "usd_value": 0.11
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.039,
+     "usd_value": 0.039
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.083,
+     "usd_value": 0.083
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.13,
+     "usd_value": 0.13
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.07,
+     "usd_value": 0.07
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.15,
+     "usd_value": 0.15
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.23,
+     "usd_value": 0.23
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.16,
+     "usd_value": 0.16
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.33,
+     "usd_value": 0.33
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.51,
+     "usd_value": 0.51
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.014,
+     "usd_value": 0.014
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.02,
+     "usd_value": 0.02
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.041,
+     "usd_value": 0.041
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.024,
+     "usd_value": 0.024
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.036,
+     "usd_value": 0.036
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.072,
+     "usd_value": 0.072
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.029,
+     "usd_value": 0.029
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.043,
+     "usd_value": 0.043
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.086,
+     "usd_value": 0.086
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.052,
+     "usd_value": 0.052
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.075,
+     "usd_value": 0.075
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.15,
+     "usd_value": 0.15
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.12,
+     "usd_value": 0.12
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.17,
+     "usd_value": 0.17
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.35,
+     "usd_value": 0.35
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.0082,
+     "usd_value": 0.0082
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.013,
+     "usd_value": 0.013
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.024,
+     "usd_value": 0.024
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.014,
+     "usd_value": 0.014
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.023,
+     "usd_value": 0.023
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.04,
+     "usd_value": 0.04
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.018,
+     "usd_value": 0.018
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.029,
+     "usd_value": 0.029
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.05,
+     "usd_value": 0.05
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.031,
+     "usd_value": 0.031
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.05,
+     "usd_value": 0.05
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.086,
+     "usd_value": 0.086
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.07,
+     "usd_value": 0.07
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.11,
+     "usd_value": 0.11
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.2,
+     "usd_value": 0.2
+    },
+    {
+     "name": "SQUARE, SVG, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.031,
+     "usd_value": 0.031
+    },
+    {
+     "name": "SQUARE, SVG, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.052,
+     "usd_value": 0.052
+    },
+    {
+     "name": "SQUARE, SVG, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.073,
+     "usd_value": 0.073
+    },
+    {
+     "name": "SQUARE, SVG, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.045,
+     "usd_value": 0.045
+    },
+    {
+     "name": "SQUARE, SVG, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.081,
+     "usd_value": 0.081
+    },
+    {
+     "name": "SQUARE, SVG, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.12,
+     "usd_value": 0.12
+    },
+    {
+     "name": "SQUARE, SVG, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.052,
+     "usd_value": 0.052
+    },
+    {
+     "name": "SQUARE, SVG, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.095,
+     "usd_value": 0.095
+    },
+    {
+     "name": "SQUARE, SVG, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.14,
+     "usd_value": 0.14
+    },
+    {
+     "name": "SQUARE, SVG, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.082,
+     "usd_value": 0.082
+    },
+    {
+     "name": "SQUARE, SVG, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.16,
+     "usd_value": 0.16
+    },
+    {
+     "name": "SQUARE, SVG, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.24,
+     "usd_value": 0.24
+    },
+    {
+     "name": "SQUARE, SVG, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.17,
+     "usd_value": 0.17
+    },
+    {
+     "name": "SQUARE, SVG, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.34,
+     "usd_value": 0.34
+    },
+    {
+     "name": "SQUARE, SVG, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.53,
+     "usd_value": 0.53
+    },
+    {
+     "name": "STANDARD, SVG, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.026,
+     "usd_value": 0.026
+    },
+    {
+     "name": "STANDARD, SVG, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.033,
+     "usd_value": 0.033
+    },
+    {
+     "name": "STANDARD, SVG, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.053,
+     "usd_value": 0.053
+    },
+    {
+     "name": "STANDARD, SVG, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.037,
+     "usd_value": 0.037
+    },
+    {
+     "name": "STANDARD, SVG, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.048,
+     "usd_value": 0.048
+    },
+    {
+     "name": "STANDARD, SVG, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.084,
+     "usd_value": 0.084
+    },
+    {
+     "name": "STANDARD, SVG, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.042,
+     "usd_value": 0.042
+    },
+    {
+     "name": "STANDARD, SVG, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.055,
+     "usd_value": 0.055
+    },
+    {
+     "name": "STANDARD, SVG, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.099,
+     "usd_value": 0.099
+    },
+    {
+     "name": "STANDARD, SVG, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.064,
+     "usd_value": 0.064
+    },
+    {
+     "name": "STANDARD, SVG, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.088,
+     "usd_value": 0.088
+    },
+    {
+     "name": "STANDARD, SVG, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.17,
+     "usd_value": 0.17
+    },
+    {
+     "name": "STANDARD, SVG, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.13,
+     "usd_value": 0.13
+    },
+    {
+     "name": "STANDARD, SVG, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.18,
+     "usd_value": 0.18
+    },
+    {
+     "name": "STANDARD, SVG, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.36,
+     "usd_value": 0.36
+    },
+    {
+     "name": "PANORAMA, SVG, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.021,
+     "usd_value": 0.021
+    },
+    {
+     "name": "PANORAMA, SVG, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.026,
+     "usd_value": 0.026
+    },
+    {
+     "name": "PANORAMA, SVG, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.036,
+     "usd_value": 0.036
+    },
+    {
+     "name": "PANORAMA, SVG, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.027,
+     "usd_value": 0.027
+    },
+    {
+     "name": "PANORAMA, SVG, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.036,
+     "usd_value": 0.036
+    },
+    {
+     "name": "PANORAMA, SVG, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.052,
+     "usd_value": 0.052
+    },
+    {
+     "name": "PANORAMA, SVG, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.03,
+     "usd_value": 0.03
+    },
+    {
+     "name": "PANORAMA, SVG, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.041,
+     "usd_value": 0.041
+    },
+    {
+     "name": "PANORAMA, SVG, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.063,
+     "usd_value": 0.063
+    },
+    {
+     "name": "PANORAMA, SVG, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.043,
+     "usd_value": 0.043
+    },
+    {
+     "name": "PANORAMA, SVG, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.063,
+     "usd_value": 0.063
+    },
+    {
+     "name": "PANORAMA, SVG, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.099,
+     "usd_value": 0.099
+    },
+    {
+     "name": "PANORAMA, SVG, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.082,
+     "usd_value": 0.082
+    },
+    {
+     "name": "PANORAMA, SVG, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.13,
+     "usd_value": 0.13
+    },
+    {
+     "name": "PANORAMA, SVG, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.21,
+     "usd_value": 0.21
+    },
+    {
+     "name": "2, 3, 4, 5, 6, 7, 8, GIF, LOW, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.018,
+     "usd_value": 0.018
+    },
+    {
+     "name": "9, GIF, LOW, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        9
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.038,
+     "usd_value": 0.038
+    },
+    {
+     "name": "10, 11, 12, GIF, LOW, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        10,
+        11,
+        12
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.035,
+     "usd_value": 0.035
+    },
+    {
+     "name": "13, 14, 15, 16, GIF, LOW, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.04,
+     "usd_value": 0.04
+    },
+    {
+     "name": "2, 3, 4, 5, 6, 7, 8, GIF, MEDIUM, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.031,
+     "usd_value": 0.031
+    },
+    {
+     "name": "9, GIF, MEDIUM, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        9
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.067,
+     "usd_value": 0.067
+    },
+    {
+     "name": "10, 11, 12, GIF, MEDIUM, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        10,
+        11,
+        12
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.061,
+     "usd_value": 0.061
+    },
+    {
+     "name": "13, 14, 15, 16, GIF, MEDIUM, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.071,
+     "usd_value": 0.071
+    },
+    {
+     "name": "2, 3, 4, 5, 6, 7, 8, GIF, HIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.038,
+     "usd_value": 0.038
+    },
+    {
+     "name": "9, GIF, HIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        9
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.081,
+     "usd_value": 0.081
+    },
+    {
+     "name": "10, 11, 12, GIF, HIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        10,
+        11,
+        12
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.074,
+     "usd_value": 0.074
+    },
+    {
+     "name": "13, 14, 15, 16, GIF, HIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.086,
+     "usd_value": 0.086
+    },
+    {
+     "name": "2, 3, 4, 5, 6, 7, 8, GIF, XHIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.067,
+     "usd_value": 0.067
+    },
+    {
+     "name": "9, GIF, XHIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        9
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.14,
+     "usd_value": 0.14
+    },
+    {
+     "name": "10, 11, 12, GIF, XHIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        10,
+        11,
+        12
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.13,
+     "usd_value": 0.13
+    },
+    {
+     "name": "13, 14, 15, 16, GIF, XHIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.15,
+     "usd_value": 0.15
+    },
+    {
+     "name": "2, 3, 4, 5, 6, 7, 8, GIF, MAX, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.15,
+     "usd_value": 0.15
+    },
+    {
+     "name": "9, GIF, MAX, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        9
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.32,
+     "usd_value": 0.32
+    },
+    {
+     "name": "10, 11, 12, GIF, MAX, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        10,
+        11,
+        12
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.3,
+     "usd_value": 0.3
+    },
+    {
+     "name": "13, 14, 15, 16, GIF, MAX, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.34,
+     "usd_value": 0.34
+    }
+   ],
+   "category": "image",
+   "subcategory": "text-to-image",
+   "task_capabilities": [
+    "text-to-image"
+   ],
+   "output_type": "image",
+   "pinned_rank": 999,
+   "badge_text_zh": "新品",
+   "badge_text_en": "New",
+   "example_prompt": "Cut-paper collage of a single cobalt origami crane hanging on a cotton thread above stacked kraft cardboard boxes in a sunlit packing room. Hard graphic shadows, limited palette of cobalt, kraft brown and cream, tactile torn-paper edges, no people, no text, no logo, no watermark.",
+   "example_default_size": "1:1"
+  },
+  {
+   "model_id": 413,
+   "model_name": "gpt-image-2.6-flare/image-to-image",
+   "description": "{\"zh\": \"GPT Image 2.6 Flare 是 OpenAI 新一代图像模型中出图更快的一款，适合快速迭代，支持 1K/2K/4K 分辨率、15 种画幅比例与五档质量。\", \"en\": \"GPT Image 2.6 Flare is the faster model in OpenAI's new image generation, suited to rapid iteration, with 1K/2K/4K resolution, 15 aspect ratios and five quality tiers.\"}",
+   "vendor_id": 1,
+   "quota_type": 0,
+   "model_ratio": 37.5,
+   "model_price": 0,
+   "owner_by": "",
+   "completion_ratio": 2,
+   "enable_groups": [
+    "default",
+    "free-tools",
+    "agent"
+   ],
+   "supported_endpoint_types": [
+    "task"
+   ],
+   "base_usd_value": 0.023,
+   "base_display_unit": {
+    "en": "per output image",
+    "zh": "每张输出图片"
+   },
+   "policies": [
+    {
+     "name": "SQUARE, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.019,
+     "usd_value": 0.019
+    },
+    {
+     "name": "SQUARE, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.039,
+     "usd_value": 0.039
+    },
+    {
+     "name": "SQUARE, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.06,
+     "usd_value": 0.06
+    },
+    {
+     "name": "SQUARE, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.032,
+     "usd_value": 0.032
+    },
+    {
+     "name": "SQUARE, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.068,
+     "usd_value": 0.068
+    },
+    {
+     "name": "SQUARE, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.11,
+     "usd_value": 0.11
+    },
+    {
+     "name": "SQUARE, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.039,
+     "usd_value": 0.039
+    },
+    {
+     "name": "SQUARE, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.083,
+     "usd_value": 0.083
+    },
+    {
+     "name": "SQUARE, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.13,
+     "usd_value": 0.13
+    },
+    {
+     "name": "SQUARE, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.07,
+     "usd_value": 0.07
+    },
+    {
+     "name": "SQUARE, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.15,
+     "usd_value": 0.15
+    },
+    {
+     "name": "SQUARE, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.23,
+     "usd_value": 0.23
+    },
+    {
+     "name": "SQUARE, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.16,
+     "usd_value": 0.16
+    },
+    {
+     "name": "SQUARE, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.33,
+     "usd_value": 0.33
+    },
+    {
+     "name": "SQUARE, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.51,
+     "usd_value": 0.51
+    },
+    {
+     "name": "STANDARD, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.014,
+     "usd_value": 0.014
+    },
+    {
+     "name": "STANDARD, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.02,
+     "usd_value": 0.02
+    },
+    {
+     "name": "STANDARD, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.041,
+     "usd_value": 0.041
+    },
+    {
+     "name": "STANDARD, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.024,
+     "usd_value": 0.024
+    },
+    {
+     "name": "STANDARD, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.036,
+     "usd_value": 0.036
+    },
+    {
+     "name": "STANDARD, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.072,
+     "usd_value": 0.072
+    },
+    {
+     "name": "STANDARD, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.029,
+     "usd_value": 0.029
+    },
+    {
+     "name": "STANDARD, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.043,
+     "usd_value": 0.043
+    },
+    {
+     "name": "STANDARD, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.086,
+     "usd_value": 0.086
+    },
+    {
+     "name": "STANDARD, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.052,
+     "usd_value": 0.052
+    },
+    {
+     "name": "STANDARD, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.075,
+     "usd_value": 0.075
+    },
+    {
+     "name": "STANDARD, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.15,
+     "usd_value": 0.15
+    },
+    {
+     "name": "STANDARD, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.12,
+     "usd_value": 0.12
+    },
+    {
+     "name": "STANDARD, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.17,
+     "usd_value": 0.17
+    },
+    {
+     "name": "STANDARD, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.35,
+     "usd_value": 0.35
+    },
+    {
+     "name": "PANORAMA, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.0082,
+     "usd_value": 0.0082
+    },
+    {
+     "name": "PANORAMA, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.013,
+     "usd_value": 0.013
+    },
+    {
+     "name": "PANORAMA, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.024,
+     "usd_value": 0.024
+    },
+    {
+     "name": "PANORAMA, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.014,
+     "usd_value": 0.014
+    },
+    {
+     "name": "PANORAMA, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.023,
+     "usd_value": 0.023
+    },
+    {
+     "name": "PANORAMA, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.04,
+     "usd_value": 0.04
+    },
+    {
+     "name": "PANORAMA, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.018,
+     "usd_value": 0.018
+    },
+    {
+     "name": "PANORAMA, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.029,
+     "usd_value": 0.029
+    },
+    {
+     "name": "PANORAMA, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.05,
+     "usd_value": 0.05
+    },
+    {
+     "name": "PANORAMA, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.031,
+     "usd_value": 0.031
+    },
+    {
+     "name": "PANORAMA, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.05,
+     "usd_value": 0.05
+    },
+    {
+     "name": "PANORAMA, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.086,
+     "usd_value": 0.086
+    },
+    {
+     "name": "PANORAMA, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.07,
+     "usd_value": 0.07
+    },
+    {
+     "name": "PANORAMA, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.11,
+     "usd_value": 0.11
+    },
+    {
+     "name": "PANORAMA, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.2,
+     "usd_value": 0.2
+    }
+   ],
+   "addons": [
+    {
+     "key": "reference-images",
+     "type": "array_length",
+     "path": "image_urls",
+     "unit_price": "0.0066",
+     "unit_size": "1",
+     "minimum": "1",
+     "maximum": "16",
+     "missing": "error",
+     "display": "Per Reference Image",
+     "display_unit": {
+      "en": "image",
+      "zh": "张"
+     }
+    }
+   ],
+   "category": "image",
+   "subcategory": "image-to-image",
+   "task_capabilities": [
+    "image-to-image"
+   ],
+   "output_type": "image",
+   "pinned_rank": 999,
+   "badge_text_zh": "新品",
+   "badge_text_en": "New",
+   "example_prompt": "Keep the same origami crane, thread and stacked boxes. Restyle the entire scene as a Japanese indigo shibori textile still life: deep indigo cloth background, white resist patterns, soft fabric folds, no paper collage look, no people, no text, no logo.",
+   "example_default_size": "1:1"
+  },
+  {
+   "model_id": 414,
+   "model_name": "gpt-image-2.6-sunburst/text-to-image",
+   "description": "{\"zh\": \"GPT Image 2.6 Sunburst 是 OpenAI 新一代图像模型中更重细节的一款，medium 及以上质量下多轮编辑细节更一致，支持 1K/2K/4K 分辨率、15 种画幅比例与五档质量。\", \"en\": \"GPT Image 2.6 Sunburst is the detail-focused model in OpenAI's new image generation, keeping details more consistent across edits at medium quality and above, with 1K/2K/4K resolution, 15 aspect ratios and five quality tiers.\"}",
+   "vendor_id": 1,
+   "quota_type": 0,
+   "model_ratio": 37.5,
+   "model_price": 0,
+   "owner_by": "",
+   "completion_ratio": 2,
+   "enable_groups": [
+    "free-tools",
+    "agent",
+    "default"
+   ],
+   "supported_endpoint_types": [
+    "task"
+   ],
+   "base_usd_value": 0.023,
+   "base_display_unit": {
+    "en": "per output image",
+    "zh": "每张输出图片"
+   },
+   "policies": [
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.019,
+     "usd_value": 0.019
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.039,
+     "usd_value": 0.039
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.06,
+     "usd_value": 0.06
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.032,
+     "usd_value": 0.032
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.068,
+     "usd_value": 0.068
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.11,
+     "usd_value": 0.11
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.039,
+     "usd_value": 0.039
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.083,
+     "usd_value": 0.083
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.13,
+     "usd_value": 0.13
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.07,
+     "usd_value": 0.07
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.15,
+     "usd_value": 0.15
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.23,
+     "usd_value": 0.23
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.16,
+     "usd_value": 0.16
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.33,
+     "usd_value": 0.33
+    },
+    {
+     "name": "SQUARE, PNG, JPEG, WEBP, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.51,
+     "usd_value": 0.51
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.014,
+     "usd_value": 0.014
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.02,
+     "usd_value": 0.02
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.041,
+     "usd_value": 0.041
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.024,
+     "usd_value": 0.024
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.036,
+     "usd_value": 0.036
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.072,
+     "usd_value": 0.072
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.029,
+     "usd_value": 0.029
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.043,
+     "usd_value": 0.043
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.086,
+     "usd_value": 0.086
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.052,
+     "usd_value": 0.052
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.075,
+     "usd_value": 0.075
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.15,
+     "usd_value": 0.15
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.12,
+     "usd_value": 0.12
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.17,
+     "usd_value": 0.17
+    },
+    {
+     "name": "STANDARD, PNG, JPEG, WEBP, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.35,
+     "usd_value": 0.35
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.0082,
+     "usd_value": 0.0082
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.013,
+     "usd_value": 0.013
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.024,
+     "usd_value": 0.024
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.014,
+     "usd_value": 0.014
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.023,
+     "usd_value": 0.023
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.04,
+     "usd_value": 0.04
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.018,
+     "usd_value": 0.018
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.029,
+     "usd_value": 0.029
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.05,
+     "usd_value": 0.05
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.031,
+     "usd_value": 0.031
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.05,
+     "usd_value": 0.05
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.086,
+     "usd_value": 0.086
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.07,
+     "usd_value": 0.07
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.11,
+     "usd_value": 0.11
+    },
+    {
+     "name": "PANORAMA, PNG, JPEG, WEBP, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": [
+        "png",
+        "jpeg",
+        "webp"
+       ]
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.2,
+     "usd_value": 0.2
+    },
+    {
+     "name": "SQUARE, SVG, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.031,
+     "usd_value": 0.031
+    },
+    {
+     "name": "SQUARE, SVG, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.052,
+     "usd_value": 0.052
+    },
+    {
+     "name": "SQUARE, SVG, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.073,
+     "usd_value": 0.073
+    },
+    {
+     "name": "SQUARE, SVG, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.045,
+     "usd_value": 0.045
+    },
+    {
+     "name": "SQUARE, SVG, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.081,
+     "usd_value": 0.081
+    },
+    {
+     "name": "SQUARE, SVG, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.12,
+     "usd_value": 0.12
+    },
+    {
+     "name": "SQUARE, SVG, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.052,
+     "usd_value": 0.052
+    },
+    {
+     "name": "SQUARE, SVG, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.095,
+     "usd_value": 0.095
+    },
+    {
+     "name": "SQUARE, SVG, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.14,
+     "usd_value": 0.14
+    },
+    {
+     "name": "SQUARE, SVG, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.082,
+     "usd_value": 0.082
+    },
+    {
+     "name": "SQUARE, SVG, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.16,
+     "usd_value": 0.16
+    },
+    {
+     "name": "SQUARE, SVG, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.24,
+     "usd_value": 0.24
+    },
+    {
+     "name": "SQUARE, SVG, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.17,
+     "usd_value": 0.17
+    },
+    {
+     "name": "SQUARE, SVG, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.34,
+     "usd_value": 0.34
+    },
+    {
+     "name": "SQUARE, SVG, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.53,
+     "usd_value": 0.53
+    },
+    {
+     "name": "STANDARD, SVG, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.026,
+     "usd_value": 0.026
+    },
+    {
+     "name": "STANDARD, SVG, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.033,
+     "usd_value": 0.033
+    },
+    {
+     "name": "STANDARD, SVG, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.053,
+     "usd_value": 0.053
+    },
+    {
+     "name": "STANDARD, SVG, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.037,
+     "usd_value": 0.037
+    },
+    {
+     "name": "STANDARD, SVG, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.048,
+     "usd_value": 0.048
+    },
+    {
+     "name": "STANDARD, SVG, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.084,
+     "usd_value": 0.084
+    },
+    {
+     "name": "STANDARD, SVG, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.042,
+     "usd_value": 0.042
+    },
+    {
+     "name": "STANDARD, SVG, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.055,
+     "usd_value": 0.055
+    },
+    {
+     "name": "STANDARD, SVG, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.099,
+     "usd_value": 0.099
+    },
+    {
+     "name": "STANDARD, SVG, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.064,
+     "usd_value": 0.064
+    },
+    {
+     "name": "STANDARD, SVG, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.088,
+     "usd_value": 0.088
+    },
+    {
+     "name": "STANDARD, SVG, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.17,
+     "usd_value": 0.17
+    },
+    {
+     "name": "STANDARD, SVG, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.13,
+     "usd_value": 0.13
+    },
+    {
+     "name": "STANDARD, SVG, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.18,
+     "usd_value": 0.18
+    },
+    {
+     "name": "STANDARD, SVG, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.36,
+     "usd_value": 0.36
+    },
+    {
+     "name": "PANORAMA, SVG, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.021,
+     "usd_value": 0.021
+    },
+    {
+     "name": "PANORAMA, SVG, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.026,
+     "usd_value": 0.026
+    },
+    {
+     "name": "PANORAMA, SVG, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.036,
+     "usd_value": 0.036
+    },
+    {
+     "name": "PANORAMA, SVG, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.027,
+     "usd_value": 0.027
+    },
+    {
+     "name": "PANORAMA, SVG, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.036,
+     "usd_value": 0.036
+    },
+    {
+     "name": "PANORAMA, SVG, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.052,
+     "usd_value": 0.052
+    },
+    {
+     "name": "PANORAMA, SVG, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.03,
+     "usd_value": 0.03
+    },
+    {
+     "name": "PANORAMA, SVG, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.041,
+     "usd_value": 0.041
+    },
+    {
+     "name": "PANORAMA, SVG, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.063,
+     "usd_value": 0.063
+    },
+    {
+     "name": "PANORAMA, SVG, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.043,
+     "usd_value": 0.043
+    },
+    {
+     "name": "PANORAMA, SVG, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.063,
+     "usd_value": 0.063
+    },
+    {
+     "name": "PANORAMA, SVG, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.099,
+     "usd_value": 0.099
+    },
+    {
+     "name": "PANORAMA, SVG, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.082,
+     "usd_value": 0.082
+    },
+    {
+     "name": "PANORAMA, SVG, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.13,
+     "usd_value": 0.13
+    },
+    {
+     "name": "PANORAMA, SVG, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "output_format": {
+       "match": "svg"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.21,
+     "usd_value": 0.21
+    },
+    {
+     "name": "2, 3, 4, 5, 6, 7, 8, GIF, LOW, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.018,
+     "usd_value": 0.018
+    },
+    {
+     "name": "9, GIF, LOW, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        9
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.038,
+     "usd_value": 0.038
+    },
+    {
+     "name": "10, 11, 12, GIF, LOW, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        10,
+        11,
+        12
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.035,
+     "usd_value": 0.035
+    },
+    {
+     "name": "13, 14, 15, 16, GIF, LOW, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.04,
+     "usd_value": 0.04
+    },
+    {
+     "name": "2, 3, 4, 5, 6, 7, 8, GIF, MEDIUM, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.031,
+     "usd_value": 0.031
+    },
+    {
+     "name": "9, GIF, MEDIUM, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        9
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.067,
+     "usd_value": 0.067
+    },
+    {
+     "name": "10, 11, 12, GIF, MEDIUM, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        10,
+        11,
+        12
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.061,
+     "usd_value": 0.061
+    },
+    {
+     "name": "13, 14, 15, 16, GIF, MEDIUM, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.071,
+     "usd_value": 0.071
+    },
+    {
+     "name": "2, 3, 4, 5, 6, 7, 8, GIF, HIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.038,
+     "usd_value": 0.038
+    },
+    {
+     "name": "9, GIF, HIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        9
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.081,
+     "usd_value": 0.081
+    },
+    {
+     "name": "10, 11, 12, GIF, HIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        10,
+        11,
+        12
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.074,
+     "usd_value": 0.074
+    },
+    {
+     "name": "13, 14, 15, 16, GIF, HIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.086,
+     "usd_value": 0.086
+    },
+    {
+     "name": "2, 3, 4, 5, 6, 7, 8, GIF, XHIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.067,
+     "usd_value": 0.067
+    },
+    {
+     "name": "9, GIF, XHIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        9
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.14,
+     "usd_value": 0.14
+    },
+    {
+     "name": "10, 11, 12, GIF, XHIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        10,
+        11,
+        12
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.13,
+     "usd_value": 0.13
+    },
+    {
+     "name": "13, 14, 15, 16, GIF, XHIGH, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.15,
+     "usd_value": 0.15
+    },
+    {
+     "name": "2, 3, 4, 5, 6, 7, 8, GIF, MAX, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.15,
+     "usd_value": 0.15
+    },
+    {
+     "name": "9, GIF, MAX, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        9
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.32,
+     "usd_value": 0.32
+    },
+    {
+     "name": "10, 11, 12, GIF, MAX, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        10,
+        11,
+        12
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.3,
+     "usd_value": 0.3
+    },
+    {
+     "name": "13, 14, 15, 16, GIF, MAX, 1K, 2K, 4K",
+     "rule": {
+      "frame_count": {
+       "match": [
+        13,
+        14,
+        15,
+        16
+       ]
+      },
+      "output_format": {
+       "match": "gif"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": [
+        "1K",
+        "2K",
+        "4K"
+       ]
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.34,
+     "usd_value": 0.34
+    }
+   ],
+   "category": "image",
+   "subcategory": "text-to-image",
+   "task_capabilities": [
+    "text-to-image"
+   ],
+   "output_type": "image",
+   "pinned_rank": 999,
+   "badge_text_zh": "新品",
+   "badge_text_en": "New",
+   "example_prompt": "Cinematic night photograph of an empty copper foundry hall, cooling channels of dull red metal, hanging chains, brick arches, precise industrial geometry, deep blacks and copper highlights, museum-grade realism, no people, no text, no logo, no watermark.",
+   "example_default_size": "16:9"
+  },
+  {
+   "model_id": 415,
+   "model_name": "gpt-image-2.6-sunburst/image-to-image",
+   "description": "{\"zh\": \"GPT Image 2.6 Sunburst 是 OpenAI 新一代图像模型中更重细节的一款，medium 及以上质量下多轮编辑细节更一致，支持 1K/2K/4K 分辨率、15 种画幅比例与五档质量。\", \"en\": \"GPT Image 2.6 Sunburst is the detail-focused model in OpenAI's new image generation, keeping details more consistent across edits at medium quality and above, with 1K/2K/4K resolution, 15 aspect ratios and five quality tiers.\"}",
+   "vendor_id": 1,
+   "quota_type": 0,
+   "model_ratio": 37.5,
+   "model_price": 0,
+   "owner_by": "",
+   "completion_ratio": 2,
+   "enable_groups": [
+    "agent",
+    "default",
+    "free-tools"
+   ],
+   "supported_endpoint_types": [
+    "task"
+   ],
+   "base_usd_value": 0.023,
+   "base_display_unit": {
+    "en": "per output image",
+    "zh": "每张输出图片"
+   },
+   "policies": [
+    {
+     "name": "SQUARE, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.019,
+     "usd_value": 0.019
+    },
+    {
+     "name": "SQUARE, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.039,
+     "usd_value": 0.039
+    },
+    {
+     "name": "SQUARE, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.06,
+     "usd_value": 0.06
+    },
+    {
+     "name": "SQUARE, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.032,
+     "usd_value": 0.032
+    },
+    {
+     "name": "SQUARE, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.068,
+     "usd_value": 0.068
+    },
+    {
+     "name": "SQUARE, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.11,
+     "usd_value": 0.11
+    },
+    {
+     "name": "SQUARE, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.039,
+     "usd_value": 0.039
+    },
+    {
+     "name": "SQUARE, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.083,
+     "usd_value": 0.083
+    },
+    {
+     "name": "SQUARE, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.13,
+     "usd_value": 0.13
+    },
+    {
+     "name": "SQUARE, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.07,
+     "usd_value": 0.07
+    },
+    {
+     "name": "SQUARE, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.15,
+     "usd_value": 0.15
+    },
+    {
+     "name": "SQUARE, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.23,
+     "usd_value": 0.23
+    },
+    {
+     "name": "SQUARE, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.16,
+     "usd_value": 0.16
+    },
+    {
+     "name": "SQUARE, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.33,
+     "usd_value": 0.33
+    },
+    {
+     "name": "SQUARE, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "square"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.51,
+     "usd_value": 0.51
+    },
+    {
+     "name": "STANDARD, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.014,
+     "usd_value": 0.014
+    },
+    {
+     "name": "STANDARD, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.02,
+     "usd_value": 0.02
+    },
+    {
+     "name": "STANDARD, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.041,
+     "usd_value": 0.041
+    },
+    {
+     "name": "STANDARD, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.024,
+     "usd_value": 0.024
+    },
+    {
+     "name": "STANDARD, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.036,
+     "usd_value": 0.036
+    },
+    {
+     "name": "STANDARD, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.072,
+     "usd_value": 0.072
+    },
+    {
+     "name": "STANDARD, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.029,
+     "usd_value": 0.029
+    },
+    {
+     "name": "STANDARD, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.043,
+     "usd_value": 0.043
+    },
+    {
+     "name": "STANDARD, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.086,
+     "usd_value": 0.086
+    },
+    {
+     "name": "STANDARD, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.052,
+     "usd_value": 0.052
+    },
+    {
+     "name": "STANDARD, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.075,
+     "usd_value": 0.075
+    },
+    {
+     "name": "STANDARD, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.15,
+     "usd_value": 0.15
+    },
+    {
+     "name": "STANDARD, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.12,
+     "usd_value": 0.12
+    },
+    {
+     "name": "STANDARD, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.17,
+     "usd_value": 0.17
+    },
+    {
+     "name": "STANDARD, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "standard"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.35,
+     "usd_value": 0.35
+    },
+    {
+     "name": "PANORAMA, LOW, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.0082,
+     "usd_value": 0.0082
+    },
+    {
+     "name": "PANORAMA, LOW, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.013,
+     "usd_value": 0.013
+    },
+    {
+     "name": "PANORAMA, LOW, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "low"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.024,
+     "usd_value": 0.024
+    },
+    {
+     "name": "PANORAMA, MEDIUM, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.014,
+     "usd_value": 0.014
+    },
+    {
+     "name": "PANORAMA, MEDIUM, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.023,
+     "usd_value": 0.023
+    },
+    {
+     "name": "PANORAMA, MEDIUM, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "medium"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.04,
+     "usd_value": 0.04
+    },
+    {
+     "name": "PANORAMA, HIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.018,
+     "usd_value": 0.018
+    },
+    {
+     "name": "PANORAMA, HIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.029,
+     "usd_value": 0.029
+    },
+    {
+     "name": "PANORAMA, HIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "high"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.05,
+     "usd_value": 0.05
+    },
+    {
+     "name": "PANORAMA, XHIGH, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.031,
+     "usd_value": 0.031
+    },
+    {
+     "name": "PANORAMA, XHIGH, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.05,
+     "usd_value": 0.05
+    },
+    {
+     "name": "PANORAMA, XHIGH, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "xhigh"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.086,
+     "usd_value": 0.086
+    },
+    {
+     "name": "PANORAMA, MAX, 1K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "1K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.07,
+     "usd_value": 0.07
+    },
+    {
+     "name": "PANORAMA, MAX, 2K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "2K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.11,
+     "usd_value": 0.11
+    },
+    {
+     "name": "PANORAMA, MAX, 4K",
+     "rule": {
+      "framing": {
+       "match": "panorama"
+      },
+      "quality": {
+       "match": "max"
+      },
+      "resolution": {
+       "match": "4K"
+      }
+     },
+     "pricing_type": "fixed",
+     "pricing_value": 0.2,
+     "usd_value": 0.2
+    }
+   ],
+   "addons": [
+    {
+     "key": "reference-images",
+     "type": "array_length",
+     "path": "image_urls",
+     "unit_price": "0.0066",
+     "unit_size": "1",
+     "minimum": "1",
+     "maximum": "16",
+     "missing": "error",
+     "display": "Per Reference Image",
+     "display_unit": {
+      "en": "image",
+      "zh": "张"
+     }
+    }
+   ],
+   "category": "image",
+   "subcategory": "image-to-image",
+   "task_capabilities": [
+    "image-to-image"
+   ],
+   "output_type": "image",
+   "pinned_rank": 999,
+   "badge_text_zh": "新品",
+   "badge_text_en": "New",
+   "example_prompt": "Keep the same foundry hall architecture, arches, chains and cooling channels. Transform all metal into pale ice and frost, cold blue moonlight through the roof, frozen steam, keep geometry, no people, no text, no logo.",
+   "example_default_size": "16:9"
+  }
+ ]
+}

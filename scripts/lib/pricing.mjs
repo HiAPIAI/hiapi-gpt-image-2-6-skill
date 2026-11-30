@@ -7,10 +7,33 @@
 //  - the rule with the MOST keys wins (the SVG rows add `output_format`, so
 //    they beat the plain quality×resolution rows);
 //  - promotions multiply the total (rule_config.benefit.price_multiplier_bps).
+//
+// Since 2026-12-01 the GPT Image 2.6 rows are keyed by framing × billed
+// resolution tier × quality, and both framing and the tier are computed by the
+// server from `aspect_ratio`. The lookup therefore runs on a derived copy of
+// the input (`derivePricingInput`) that fills the schema defaults and the
+// server-derived billing fields. The payload that is sent is never modified,
+// and rows captured before the change (no `framing` key) are matched exactly
+// as before.
 import {
+  DEFAULT_ASPECT_RATIO,
+  DEFAULT_FRAME_COUNT,
+  DEFAULT_QUALITY,
+  DEFAULT_RESOLUTION,
   DEFAULT_SITE_URL,
+  FRAMING_SQUARE_MAX,
+  FRAMING_STANDARD_MAX,
   HIAPI_PRICING_URL,
   REFERENCE_IMAGE_ADDON_USD,
+  RESOLUTIONS,
+  SIZE_TIER_1K_MAX_PIXELS,
+  SIZE_TIER_2K_MAX_PIXELS,
+  SIZE_TIER_EDGE_MULTIPLE,
+  SIZE_TIER_MAX_ASPECT,
+  SIZE_TIER_MAX_EDGE,
+  SIZE_TIER_MAX_PIXELS,
+  SIZE_TIER_MIN_EDGE,
+  SIZE_TIER_MIN_PIXELS,
   SkillError,
 } from "./contract.mjs";
 
@@ -46,6 +69,149 @@ export async function fetchPricingRows(options = {}) {
   const rows = Array.isArray(result.body?.data) ? result.body.data : [];
   if (!rows.length) throw new SkillError("Pricing lookup returned no rows.", { code: "PRICING_UNAVAILABLE" });
   return rows;
+}
+
+/**
+ * True when the model's pricing row is keyed by `framing`, i.e. the server
+ * bills with the 2026-12-01 size-tier logic (framing × resolution tier ×
+ * quality). Rows captured before that change have no framing key, and their
+ * estimates must stay byte-identical to the old behaviour.
+ */
+export function pricingUsesFraming(row) {
+  const policies = Array.isArray(row?.policies) ? row.policies : [];
+  return policies.some((policy) => policy?.rule && Object.hasOwn(policy.rule, "framing"));
+}
+
+function hasValue(value) {
+  return value !== undefined && value !== null && String(value).trim() !== "";
+}
+
+function pixelTierFromPixels(pixels) {
+  if (pixels <= SIZE_TIER_1K_MAX_PIXELS) return "1K";
+  if (pixels <= SIZE_TIER_2K_MAX_PIXELS) return "2K";
+  return "4K";
+}
+
+function tierPixelBudget(tier) {
+  if (tier === "2K") return SIZE_TIER_2K_MAX_PIXELS;
+  if (tier === "4K") return SIZE_TIER_MAX_PIXELS;
+  return SIZE_TIER_1K_MAX_PIXELS;
+}
+
+/** `W:H` → { long, short }, or null when the string is not a ratio. */
+function ratioSides(value) {
+  const match = /^(\d+):(\d+)$/.exec(String(value ?? ""));
+  if (!match) return null;
+  const w = Number(match[1]);
+  const h = Number(match[2]);
+  if (!(w > 0) || !(h > 0)) return null;
+  return w >= h ? { long: w, short: h } : { long: h, short: w };
+}
+
+/**
+ * Framing tier from the long/short edge ratio, mirroring `framingForSides` in
+ * the backend: < 1.3 square, ≤ 2 standard, > 2 panorama.
+ */
+export function framingForSides(width, height) {
+  const long = Math.max(Number(width) || 0, Number(height) || 0);
+  const short = Math.min(Number(width) || 0, Number(height) || 0);
+  if (!(long > 0) || !(short > 0)) return "standard";
+  const ratio = long / short;
+  if (ratio < FRAMING_SQUARE_MAX) return "square";
+  if (ratio <= FRAMING_STANDARD_MAX) return "standard";
+  return "panorama";
+}
+
+/**
+ * Pixel form of the size field: mirrors the backend's arithmetic checks so an
+ * out-of-range WxH gets no price instead of a guess.
+ */
+function pixelSizeProblem(value) {
+  const parts = String(value ?? "").split("x");
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return "must be an aspect ratio or WIDTHxHEIGHT in pixels";
+  if (!/^\d+$/.test(parts[0]) || !/^\d+$/.test(parts[1])) return "width and height must be integers";
+  const w = Number(parts[0]);
+  const h = Number(parts[1]);
+  if (!(w > 0) || !(h > 0)) return "width and height must be positive";
+  if (w > SIZE_TIER_MAX_EDGE || h > SIZE_TIER_MAX_EDGE) return `width and height must not exceed ${SIZE_TIER_MAX_EDGE}`;
+  if (w < SIZE_TIER_MIN_EDGE || h < SIZE_TIER_MIN_EDGE) return `width and height must be at least ${SIZE_TIER_MIN_EDGE}`;
+  if (w % SIZE_TIER_EDGE_MULTIPLE || h % SIZE_TIER_EDGE_MULTIPLE) {
+    return `width and height must be multiples of ${SIZE_TIER_EDGE_MULTIPLE}`;
+  }
+  const pixels = w * h;
+  if (pixels < SIZE_TIER_MIN_PIXELS || pixels > SIZE_TIER_MAX_PIXELS) {
+    return `total pixels must be between ${SIZE_TIER_MIN_PIXELS} and ${SIZE_TIER_MAX_PIXELS}`;
+  }
+  if (w > h * SIZE_TIER_MAX_ASPECT || h > w * SIZE_TIER_MAX_ASPECT) {
+    return `aspect ratio must not exceed ${SIZE_TIER_MAX_ASPECT}:1`;
+  }
+  return "";
+}
+
+/**
+ * Billed tier for a ratio: the output pixels of the chosen resolution budget,
+ * with the long edge capped at 3840 (so 3:1 at 4K outputs 3840×1280 and bills
+ * as 2K). Mirrors `ratioPixelTier` in the backend.
+ */
+function ratioPixelTier(size, baseTier) {
+  const sides = ratioSides(size);
+  if (!sides) return baseTier;
+  const budget = tierPixelBudget(baseTier);
+  let pixels = budget;
+  if (budget * sides.long > SIZE_TIER_MAX_EDGE * SIZE_TIER_MAX_EDGE * sides.short) {
+    pixels = Math.floor((SIZE_TIER_MAX_EDGE * SIZE_TIER_MAX_EDGE * sides.short) / sides.long);
+  }
+  return pixelTierFromPixels(pixels);
+}
+
+/**
+ * Builds the input the price lookup runs on. This is a *copy* used only for the
+ * estimate: it fills the schema defaults and the fields the server derives for
+ * billing (framing, billed resolution tier, GIF frame count) exactly as
+ * `ApplyResolutionTierForPricing` does. The payload that gets sent is never
+ * modified.
+ *
+ * Returns `{ input }` or `{ error }` when the server would refuse the size
+ * (auto, an out-of-range WxH, a ratio wider than 3:1, a GIF carrying
+ * aspect_ratio), in which case there is no published price to match.
+ */
+export function derivePricingInput(input = {}) {
+  const out = { ...input };
+  const format = hasValue(out.output_format) ? String(out.output_format).trim().toLowerCase() : "png";
+  out.output_format = format;
+  if (!hasValue(out.quality)) out.quality = DEFAULT_QUALITY;
+  if (format === "gif") {
+    if (hasValue(out.aspect_ratio)) {
+      return { error: "output_format=gif does not accept aspect_ratio; set the shape with frame_size" };
+    }
+    if (!hasValue(out.frame_count)) out.frame_count = DEFAULT_FRAME_COUNT;
+  }
+  const rawResolution = hasValue(out.resolution) ? String(out.resolution).trim().toUpperCase() : DEFAULT_RESOLUTION;
+  if (!RESOLUTIONS.includes(rawResolution)) {
+    return { error: `resolution must be one of ${RESOLUTIONS.join(", ")}` };
+  }
+  let size = hasValue(out.aspect_ratio) ? String(out.aspect_ratio).trim() : "";
+  if (!size) size = DEFAULT_ASPECT_RATIO; // schema default: 1:1 / square
+  if (size === "auto") {
+    return { error: "aspect_ratio auto is no longer accepted; omit it and the service uses 1:1" };
+  }
+  const sides = ratioSides(size);
+  if (sides) {
+    if (sides.long > sides.short * SIZE_TIER_MAX_ASPECT) {
+      return { error: `aspect ratio must not exceed ${SIZE_TIER_MAX_ASPECT}:1` };
+    }
+    if (format !== "gif") out.aspect_ratio = size;
+    out.resolution = ratioPixelTier(size, rawResolution);
+    out.framing = framingForSides(sides.long, sides.short);
+    return { input: out };
+  }
+  const problem = pixelSizeProblem(size);
+  if (problem) return { error: `aspect_ratio ${size} is not billable: ${problem}` };
+  const [width, height] = size.split("x").map(Number);
+  if (format !== "gif") out.aspect_ratio = size;
+  out.resolution = pixelTierFromPixels(width * height);
+  out.framing = framingForSides(width, height);
+  return { input: out };
 }
 
 function valueMatches(actual, match) {
@@ -197,7 +363,29 @@ export async function estimatePayload(payload, options = {}) {
   if (!row) {
     return { ...result, error: `Current public pricing does not list ${model}.`, unverified: false };
   }
-  const selected = selectPolicy(row, input);
+  // Rows keyed by framing bill through the size-tier logic, so the lookup runs
+  // on a derived copy; older rows are matched against the payload as-is.
+  let policyInput = input;
+  if (pricingUsesFraming(row)) {
+    const derived = derivePricingInput(input);
+    if (derived.error) {
+      return { ...result, error: `These inputs have no published price: ${derived.error}.` };
+    }
+    policyInput = derived.input;
+    result.priceBasis = {
+      aspectRatio: policyInput.aspect_ratio,
+      billedResolution: policyInput.resolution,
+      framing: policyInput.framing,
+    };
+    if (policyInput.frame_count !== undefined) result.priceBasis.frameCount = policyInput.frame_count;
+  } else {
+    result.priceBasis = {
+      aspectRatio: input.aspect_ratio ?? null,
+      billedResolution: input.resolution ?? null,
+      framing: null,
+    };
+  }
+  const selected = selectPolicy(row, policyInput);
   result.unitUsd = selected.unitUsd;
   result.ruleName = selected.ruleName;
   result.billingBasis = row.base_display_unit?.en || "per output image";

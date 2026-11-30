@@ -3,7 +3,7 @@
 // contract check compares them and fails loudly when they drift.
 
 export const SKILL_ID = "hiapi-gpt-image-2-6";
-export const SKILL_VERSION = "1.0.2";
+export const SKILL_VERSION = "1.0.3";
 
 export const FAMILIES = Object.freeze({
   flare: "gpt-image-2.6-flare",
@@ -40,8 +40,10 @@ export const HIAPI_DOCS_URL = "https://hiapi.ai/docs/";
 export const MODEL_PAGE_URL_PREFIX = "https://hiapi.ai/en/models/";
 export const MODEL_PAGE_URL_PREFIX_ZH = "https://hiapi.ai/zh/models/";
 
+// Since 2026-12-01 the public schema has no `auto` value and no enum: the
+// field is a `pattern` and defaults to 1:1. `auto` requests are rejected, so the
+// CLI omits aspect_ratio when the user asks for it.
 export const ASPECT_RATIOS = Object.freeze([
-  "auto",
   "1:1",
   "3:2",
   "2:3",
@@ -67,14 +69,13 @@ export const TEXT_OUTPUT_FORMATS = Object.freeze(["png", "jpeg", "webp", "gif", 
 export const IMAGE_OUTPUT_FORMATS = Object.freeze(["png", "jpeg", "webp"]);
 export const DEFAULT_QUALITY = "high";
 export const DEFAULT_RESOLUTION = "1K";
-export const DEFAULT_ASPECT_RATIO = "auto";
+export const DEFAULT_ASPECT_RATIO = "1:1";
 export const DEFAULT_OUTPUT_FORMAT = "png";
 export const DEFAULT_FRAME_SIZE = "512x512";
-// GIF frame defaults applied upstream when the fields are omitted. The public
-// schema states them only in the field descriptions ("Omitted uses 9" /
-// "Omitted uses 200"): the `default` keys were removed on 2026-11-11 so that
-// clients filling schema defaults do not send GIF-only fields with png output.
-// Used locally for sheet-size estimates only; never sent unless the user asks.
+// The 2026-12-01 schema restored the `default` keys on the two GIF-only fields,
+// so the server injects 9 frames / 200 ms for a GIF even when they are omitted.
+// The CLI still sends them only when the user asks, and fills 9 for its own GIF
+// price estimate.
 export const DEFAULT_FRAME_COUNT = 9;
 export const DEFAULT_FRAME_DURATION_MS = 200;
 export const FRAME_COUNT_MIN = 2;
@@ -101,19 +102,54 @@ export const UPLOAD_MAX_IMAGE_BYTES = 10 * 1024 * 1024; // common.PlaygroundUplo
 export const UPLOAD_IMAGE_TYPES = Object.freeze(["image/png", "image/jpeg", "image/webp", "image/gif"]);
 export const TASK_INPUT_IMAGE_TYPES = Object.freeze(["png", "jpeg", "webp"]);
 
-export const REFERENCE_IMAGE_ADDON_USD = 0.012;
+export const REFERENCE_IMAGE_ADDON_USD = 0.0066;
+
+// Framing is a server-computed billing tier: the client must not send it, and
+// the price row is chosen by framing × resolution tier × quality. Thresholds
+// mirror the backend defaults (service/modelparams/size_tier.go); the contract
+// check compares them with the schema's `x-hiapi-size-tier` when it is exposed.
+export const FRAMINGS = Object.freeze(["square", "standard", "panorama"]);
+export const DEFAULT_FRAMING = "standard";
+export const FRAMING_SQUARE_MAX = 1.3;
+export const FRAMING_STANDARD_MAX = 2.0;
+
+// Billing size tiers (same backend file). 1K is up to 2,097,152 pixels, 2K up
+// to 5,242,880, 4K above that; with a ratio the actual output is computed from
+// the resolution budget with the long edge capped at 3840.
+export const SIZE_TIER_1K_MAX_PIXELS = 2097152;
+export const SIZE_TIER_2K_MAX_PIXELS = 5242880;
+export const SIZE_TIER_MIN_EDGE = 16;
+export const SIZE_TIER_MAX_EDGE = 3840;
+export const SIZE_TIER_EDGE_MULTIPLE = 16;
+export const SIZE_TIER_MIN_PIXELS = 655360;
+export const SIZE_TIER_MAX_PIXELS = 8294400;
+export const SIZE_TIER_MAX_ASPECT = 3;
+// The public `x-hiapi-size-tier` extension is stripped from /api/models/content;
+// when an Admin capture exposes it, it must say exactly this.
+export const SIZE_TIER_EXTENSION = Object.freeze({
+  size_field: "aspect_ratio",
+  resolution_field: "resolution",
+  allow_auto: false,
+  framing_field: "framing",
+  resolution_from_pixels: true,
+});
 
 export const POLL_INTERVAL_MS = 3000;
 export const DEFAULT_TIMEOUT_MINUTES = 30;
 export const DEFAULT_DOWNLOAD_TIMEOUT_MS = 120000;
 export const UPDATE_COMMAND = "npx -y github:HiAPIAI/hiapi-gpt-image-2-6-skill -y";
 
+/** The `aspect_ratio` pattern published with the 2026-12-01 schema. */
+export const ASPECT_RATIO_PATTERN =
+  "^(1:1|3:2|2:3|4:3|3:4|5:4|4:5|16:9|9:16|2:1|1:2|21:9|9:21|3:1|1:3|[1-9][0-9]{1,3}x[1-9][0-9]{1,3})$";
+
 /** Public shape of each model's `input_schema`, mirrored from the live API. */
 export const SCHEMA_CONTRACT = Object.freeze({
   prompt: { type: "string", minLength: 1, maxLength: PROMPT_MAX },
   quality: { enum: QUALITIES, default: DEFAULT_QUALITY },
   resolution: { enum: RESOLUTIONS, default: DEFAULT_RESOLUTION },
-  aspect_ratio: { enum: ASPECT_RATIOS, default: DEFAULT_ASPECT_RATIO },
+  aspect_ratio: { pattern: ASPECT_RATIO_PATTERN, default: DEFAULT_ASPECT_RATIO },
+  framing: { enum: FRAMINGS, default: DEFAULT_FRAMING, visible: false, serverComputed: true },
   background: { enum: BACKGROUNDS },
   complexity: { enum: COMPLEXITIES },
   moderation: { enum: MODERATIONS },
@@ -126,6 +162,7 @@ export const SCHEMA_CONTRACT = Object.freeze({
       "frame_count",
       "frame_duration_ms",
       "frame_size",
+      "framing",
       "model",
       "moderation",
       "output_compression",
@@ -137,14 +174,15 @@ export const SCHEMA_CONTRACT = Object.freeze({
     required: ["prompt", "model"],
     output_format: { enum: TEXT_OUTPUT_FORMATS, default: DEFAULT_OUTPUT_FORMAT },
     frame_size: { pattern: "^(auto|[0-9]+x[0-9]+)$" },
-    frame_count: { type: "integer", minimum: FRAME_COUNT_MIN, maximum: FRAME_COUNT_MAX },
-    frame_duration_ms: { type: "integer", minimum: FRAME_DURATION_MIN },
+    frame_count: { type: "integer", minimum: FRAME_COUNT_MIN, maximum: FRAME_COUNT_MAX, default: DEFAULT_FRAME_COUNT },
+    frame_duration_ms: { type: "integer", minimum: FRAME_DURATION_MIN, default: DEFAULT_FRAME_DURATION_MS },
   },
   image_to_image: {
     properties: [
       "aspect_ratio",
       "background",
       "complexity",
+      "framing",
       "image_urls",
       "markup_url",
       "mask_url",
@@ -173,7 +211,7 @@ export const ALL_OF_CONSTRAINTS = Object.freeze({
     "frame_duration_ms then output_format in [gif] (required)",
     "frame_size then output_format in [gif] (required)",
     "output_compression then output_format in [jpeg,webp] (required)",
-    "output_format=gif and aspect_ratio then aspect_ratio in [auto]",
+    "output_format=gif then not aspect_ratio",
   ]),
   image_to_image: Object.freeze([
     "background=transparent then output_format in [png,webp]",

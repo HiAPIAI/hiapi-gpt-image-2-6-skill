@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { existsSync } from "node:fs";
 import {
+  ASPECT_RATIOS,
   HIAPI_DOCS_URL,
   HIAPI_PRICING_URL,
   SKILL_ID,
@@ -329,7 +330,7 @@ async function main() {
 
   if (options.help) {
     // --help prints text, not JSON: it is documentation, not a result.
-    process.stdout.write(`${usage(SKILL_VERSION, { aspectRatios: "auto|1:1|3:2|2:3|4:3|3:4|5:4|4:5|16:9|9:16|2:1|1:2|21:9|9:21|3:1|1:3" })}\n`);
+    process.stdout.write(`${usage(SKILL_VERSION, { aspectRatios: ASPECT_RATIOS.join("|") })}\n`);
     return;
   }
   if (options.version) {
