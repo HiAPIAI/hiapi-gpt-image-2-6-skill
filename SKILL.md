@@ -32,7 +32,7 @@ One command per image. Four model IDs; the CLI picks the mode from your inputs.
 
 ## Field limits
 
-prompt ≤ 32,000 characters after trimming; `quality` low/medium/high/xhigh/max (default high); `resolution` 1K/2K/4K (default 1K); 16 aspect ratios (default auto); `output_format` png/jpeg/webp on both modes, plus gif and svg on text-to-image; `image_urls` 1–16; `output_compression` 0–100 for jpeg/webp; transparent background needs png or webp; GIF requires `aspect_ratio` to stay auto — pass `--aspect-ratio` and the CLI converts it to `frame_size`.
+prompt ≤ 32,000 characters after trimming; `quality` low/medium/high/xhigh/max (default high); `resolution` 1K/2K/4K (default 1K); 15 aspect ratios, omitted means 1:1 (`--aspect-ratio auto` is no longer accepted — it is omitted with a warning, and the service bills 1:1); `output_format` png/jpeg/webp on both modes, plus gif and svg on text-to-image; `image_urls` 1–16; `output_compression` 0–100 for jpeg/webp; transparent background needs png or webp; a GIF never sends `aspect_ratio` — pass `--aspect-ratio` and the CLI converts it to `frame_size`.
 
 ## Automatic updates
 

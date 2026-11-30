@@ -11,12 +11,15 @@ import {
   DEFAULT_FRAME_DURATION_MS,
   DEFAULT_SITE_URL,
   DEFAULT_TIMEOUT_MINUTES,
+  FRAMING_SQUARE_MAX,
+  FRAMING_STANDARD_MAX,
   HIAPI_API_KEYS_URL,
   HIAPI_DASHBOARD_URL,
   HIAPI_PRICING_URL,
   IMAGE_TO_IMAGE,
   POLL_INTERVAL_MS,
   SCHEMA_CONTRACT,
+  SIZE_TIER_EXTENSION,
   SkillError,
   TEXT_TO_IMAGE,
   errorCodeOf,
@@ -413,6 +416,38 @@ function normalizeAllOf(schema) {
 }
 
 /**
+ * Compares a schema's `x-hiapi-size-tier` extension with the billing constants
+ * in contract.mjs. `/api/models/content` strips every `x-hiapi-*` key, so an
+ * absent extension is not a problem: the check runs whenever an Admin capture
+ * or a future public schema exposes it, and a threshold change is reported.
+ */
+export function sizeTierProblems(schema) {
+  const extension = schema?.["x-hiapi-size-tier"];
+  if (!extension || typeof extension !== "object") return [];
+  const problems = [];
+  for (const [key, expected] of Object.entries(SIZE_TIER_EXTENSION)) {
+    const actual = extension[key];
+    if (JSON.stringify(actual ?? null) !== JSON.stringify(expected)) {
+      problems.push(`x-hiapi-size-tier.${key} = ${JSON.stringify(actual)}, expected ${JSON.stringify(expected)}`);
+    }
+  }
+  const known = new Set([...Object.keys(SIZE_TIER_EXTENSION), "framing_square_max", "framing_standard_max"]);
+  for (const key of Object.keys(extension)) {
+    if (!known.has(key)) problems.push(`x-hiapi-size-tier has an unknown key ${key}`);
+  }
+  // Omitted thresholds mean the backend defaults, which the contract mirrors.
+  const squareMax = Number(extension.framing_square_max ?? FRAMING_SQUARE_MAX);
+  const standardMax = Number(extension.framing_standard_max ?? FRAMING_STANDARD_MAX);
+  if (squareMax !== FRAMING_SQUARE_MAX) {
+    problems.push(`x-hiapi-size-tier.framing_square_max = ${squareMax}, expected ${FRAMING_SQUARE_MAX}`);
+  }
+  if (standardMax !== FRAMING_STANDARD_MAX) {
+    problems.push(`x-hiapi-size-tier.framing_standard_max = ${standardMax}, expected ${FRAMING_STANDARD_MAX}`);
+  }
+  return problems;
+}
+
+/**
  * Compares the four live public schemas and the pricing-row structure with the
  * constants in this package. Amounts are never compared.
  */
@@ -462,8 +497,16 @@ export async function checkLiveContract(options = {}) {
     cmp("quality", "default", SCHEMA_CONTRACT.quality.default);
     cmp("resolution", "enum", SCHEMA_CONTRACT.resolution.enum);
     cmp("resolution", "default", SCHEMA_CONTRACT.resolution.default);
-    cmp("aspect_ratio", "enum", SCHEMA_CONTRACT.aspect_ratio.enum);
+    // Since 2026-12-01 the size field is a pattern (15 ratios or WxH), not an
+    // enum with auto, and it defaults to 1:1.
+    cmp("aspect_ratio", "enum", undefined);
+    cmp("aspect_ratio", "pattern", SCHEMA_CONTRACT.aspect_ratio.pattern);
     cmp("aspect_ratio", "default", SCHEMA_CONTRACT.aspect_ratio.default);
+    cmp("framing", "enum", SCHEMA_CONTRACT.framing.enum);
+    cmp("framing", "default", SCHEMA_CONTRACT.framing.default);
+    cmp("framing", "visible", SCHEMA_CONTRACT.framing.visible);
+    cmp("framing", "x-hiapi-server-computed", SCHEMA_CONTRACT.framing.serverComputed);
+    for (const message of sizeTierProblems(schema)) problem(message);
     cmp("background", "enum", SCHEMA_CONTRACT.background.enum);
     cmp("complexity", "enum", SCHEMA_CONTRACT.complexity.enum);
     cmp("moderation", "enum", SCHEMA_CONTRACT.moderation.enum);
@@ -474,14 +517,14 @@ export async function checkLiveContract(options = {}) {
     if (mode === TEXT_TO_IMAGE) {
       cmp("frame_count", "minimum", SCHEMA_CONTRACT.text_to_image.frame_count.minimum);
       cmp("frame_count", "maximum", SCHEMA_CONTRACT.text_to_image.frame_count.maximum);
-      // No schema default on purpose (removed 2026-11-11); the local estimate
-      // constants are checked against the descriptions instead.
-      cmp("frame_count", "default", undefined);
+      // The 2026-12-01 schema restored the default keys; the descriptions must
+      // keep stating the same omitted values the local estimate uses.
+      cmp("frame_count", "default", SCHEMA_CONTRACT.text_to_image.frame_count.default);
       if (!String(props.frame_count?.description || "").includes(`Omitted uses ${DEFAULT_FRAME_COUNT}.`)) {
         problem(`frame_count.description no longer says "Omitted uses ${DEFAULT_FRAME_COUNT}."`);
       }
       cmp("frame_duration_ms", "minimum", SCHEMA_CONTRACT.text_to_image.frame_duration_ms.minimum);
-      cmp("frame_duration_ms", "default", undefined);
+      cmp("frame_duration_ms", "default", SCHEMA_CONTRACT.text_to_image.frame_duration_ms.default);
       if (!String(props.frame_duration_ms?.description || "").includes(`Omitted uses ${DEFAULT_FRAME_DURATION_MS}.`)) {
         problem(`frame_duration_ms.description no longer says "Omitted uses ${DEFAULT_FRAME_DURATION_MS}."`);
       }

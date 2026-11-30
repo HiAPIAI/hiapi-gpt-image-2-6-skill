@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.0.3 — 2026-12-01
+
+- Follows the 2026-12-01 GPT Image 2.6 schema and prices.
+- `aspect_ratio` is only sent when you ask for a ratio. Omitting it used to send
+  `auto`; the schema dropped that value and now defaults to `1:1`, so the field is
+  left out of the payload and the request is billed and shaped as `1:1` (square).
+  An explicit `--aspect-ratio auto` is also omitted, with a warning.
+- The contract now mirrors the new schema: `aspect_ratio` is a `pattern` over the
+  15 ratios (plus `WIDTHxHEIGHT`, which the CLI does not send) with default `1:1`;
+  the hidden server-computed `framing` field exists on both modes;
+  `frame_count`/`frame_duration_ms` have their `default` keys back (9 / 200);
+  `output_format: gif` forbids `aspect_ratio` instead of requiring `auto`;
+  `--check-contract` also compares the `x-hiapi-size-tier` billing extension when
+  it is exposed.
+- `--estimate` / `--dry-run` / `--max-cost` price the new rows correctly: the
+  lookup runs on a copy that fills the schema defaults (`1:1` when the ratio is
+  omitted, 9 frames for a GIF) plus the fields the server derives for billing —
+  framing (square below 1.3, standard up to 2, panorama above) and the billed
+  resolution tier (3:1 at 4K outputs 3840×1280 and bills as 2K). The sent payload
+  is never modified, and pricing rows captured before the change still estimate
+  exactly as they did.
+- Reference-image addon is `$0.0066` per image; the starting price is `$0.019`
+  (`1:1`, 1K, low).
 ## 1.0.2 — 2026-11-19
 
 - `--check-contract` and the live contract check pass again. The public schema
