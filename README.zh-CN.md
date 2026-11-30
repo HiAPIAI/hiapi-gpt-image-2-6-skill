@@ -113,14 +113,15 @@ node scripts/hiapi-gpt-image-2-6.mjs --resume-task-id tk-hiapi-...
 ## 估价与 `--max-cost`
 
 `--estimate` 读公开的价格和活动接口，按「规则键最多的优先」命中价格（SVG、GIF
-的规则会压过普通的 quality × resolution），每张参考图加 `$0.012`，再乘当前活动
+的规则会压过普通的 quality × resolution），每张参考图加 `$0.0066`，再乘当前活动
 倍率。输出里有 `listUsd`、`ruleName`、`referenceAddonUsd`、`promotion.slug` 和
 `estimatedUsd`。
 
 `--max-cost 0.10` 在估价超出时拒绝下单；估价失败时同样拒绝，因为无法验证的上限
 不叫上限。不设 `--max-cost` 时，估价失败只做提示。
 
-价格会变。今天 `1K`、`low` 起价 `$0.023` 一张，请当作快照，以 `--estimate` 和
+价格会变。今天 `1:1`、`1K`、`low` 起价 `$0.019` 一张；构图（方幅 / 标准 / 长幅）
+和实际计费分辨率档都会影响价格，所以请当作快照，以 `--estimate` 和
 [定价页](https://hiapi.ai/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=hiapi-gpt-image-2-6) 为准。
 
 ## 自动更新

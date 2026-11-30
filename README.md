@@ -119,7 +119,7 @@ stderr the moment the task is accepted.
 
 `--estimate` reads the live public pricing and promotion feeds, matches the most
 specific rule (an SVG or GIF row beats the plain quality × resolution row), adds
-`$0.012` per reference image, and multiplies by an active promotion. The output
+`$0.0066` per reference image, and multiplies by an active promotion. The output
 lists `listUsd`, `ruleName`, `referenceAddonUsd`, `promotion.slug` and
 `estimatedUsd`.
 
@@ -127,8 +127,10 @@ lists `listUsd`, `ruleName`, `referenceAddonUsd`, `promotion.slug` and
 the estimate could not be computed, because a limit you cannot verify is not a
 limit. Without `--max-cost`, an estimate failure is only reported.
 
-Prices move. `low` at `1K` starts at `$0.023` per output image today; treat it as
-a snapshot and confirm with `--estimate` and the [pricing page](https://hiapi.ai/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=hiapi-gpt-image-2-6).
+Prices move. `low` at `1K` in `1:1` starts at `$0.019` per output image today; the
+shape matters (square / standard / panorama) and so does the billed resolution
+tier, so treat this as a snapshot and confirm with `--estimate` and the
+[pricing page](https://hiapi.ai/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=hiapi-gpt-image-2-6).
 
 ## Automatic updates
 
